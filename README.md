@@ -60,5 +60,6 @@ You can deploy by choosing **New + > Blueprint** in Render and selecting this re
 
 ## Notes
 
+Deployed URL: https://nimbus-dwan.onrender.com/
 - `sqlite3` is still used for local development/test.
 - `pg` is included for production PostgreSQL deployments.
