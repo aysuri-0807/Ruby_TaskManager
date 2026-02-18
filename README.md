@@ -1,24 +1,64 @@
-# README
+# TaskManager
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 task app with user accounts, login, and per-user todo lists.
 
-Things you may want to cover:
+## Local setup
 
-* Ruby version
+1. Install gems:
 
-* System dependencies
+	`bundle install`
 
-* Configuration
+2. Set up database:
 
-* Database creation
+	`bin/rails db:create db:migrate`
 
-* Database initialization
+3. Run server:
 
-* How to run the test suite
+	`bin/rails server`
 
-* Services (job queues, cache servers, search engines, etc.)
+## SQL database setup (PostgreSQL)
 
-* Deployment instructions
+Production is configured to use PostgreSQL through `DATABASE_URL`.
 
-* ...
+Required environment variable:
+
+- `DATABASE_URL`
+
+Optional (defaults to `DATABASE_URL`):
+
+- `CACHE_DATABASE_URL`
+- `QUEUE_DATABASE_URL`
+- `CABLE_DATABASE_URL`
+
+## Deploy on Render (recommended)
+
+This repo includes a Render Blueprint file at [render.yaml](render.yaml).
+You can deploy by choosing **New + > Blueprint** in Render and selecting this repository.
+
+1. Push this project to GitHub.
+2. In Render, create a **PostgreSQL** database.
+3. Create a **Web Service** from your repo.
+4. Set build command:
+
+	`bundle install && bin/rails assets:precompile`
+
+5. Set start command:
+
+	`bundle exec puma -C config/puma.rb`
+
+6. Add environment variables:
+
+- `RAILS_ENV=production`
+- `RAILS_MASTER_KEY=<your config/master.key value>`
+- `DATABASE_URL=<Render Postgres Internal Database URL>`
+
+7. In Render Shell (or deploy command), run migrations:
+
+	`bin/rails db:migrate`
+
+8. Open the deployed URL and test signup/login/task creation.
+
+## Notes
+
+- `sqlite3` is still used for local development/test.
+- `pg` is included for production PostgreSQL deployments.
