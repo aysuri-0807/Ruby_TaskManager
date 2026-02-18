@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Task Manager" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Task Manager">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <% if current_user %>
+      <nav class="navbar navbar-expand bg-body-tertiary border-bottom px-3 py-2">
+        <div class="container-fluid px-0">
+          <%= link_to "Task Manager", tasks_path, class: "navbar-brand fw-semibold" %>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <span class="small text-muted d-none d-md-inline"><%= current_user.name %></span>
+            <%= link_to "My Tasks", tasks_path, class: "btn btn-sm btn-outline-primary" %>
+            <%= button_to "Logout", logout_path, method: :delete, class: "btn btn-sm btn-outline-danger", form: { class: "d-inline" } %>
+          </div>
+        </div>
+      </nav>
+    <% end %>
+    <% if flash[:notice] || flash[:alert] %>
+      <div class="container mt-3 flash-container">
+        <% if flash[:notice] %>
+          <div class="alert alert-success" role="alert"><%= flash[:notice] %></div>
+        <% end %>
+        <% if flash[:alert] %>
+          <div class="alert alert-danger" role="alert"><%= flash[:alert] %></div>
+        <% end %>
+      </div>
+    <% end %>
+    <%= yield %>
+  </body>
+</html>
